@@ -1,6 +1,5 @@
 package ac.ella.peerpop
 
-import ac.ella.peerpop.PeerPopProvider.Companion.FEEDTYPE
 import ac.mdiq.podcini.shared.PROVIDER_API_VERSION
 import ac.mdiq.podcini.shared.ProviderAttrs
 import ac.mdiq.podcini.sources.IFeedSearchProvider
@@ -11,16 +10,17 @@ import ac.roma.npeconnector.DownloaderImpl
 import ac.roma.npeconnector.DownloaderImpl.Companion.RECAPTCHA_COOKIES_KEY
 import ac.roma.npeconnector.DownloaderImpl.Companion.YOUTUBE_RESTRICTED_MODE_COOKIE_KEY
 import ac.roma.npeconnector.FeedSearcher
+import ac.roma.npeconnector.FeedType
 import ac.roma.npeconnector.InfoCache
 import ac.roma.npeconnector.Localization.Companion.getPreferredContentCountry
 import ac.roma.npeconnector.Localization.Companion.getPreferredLocalization
 import ac.roma.npeconnector.MediaSearcher
+import ac.roma.npeconnector.gatewayInit
 import android.app.Service
 import android.content.Intent
 import android.os.IBinder
 import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.ServiceList
-import kotlin.collections.set
 
 class GatewayService : Service() {
     private val providerBinder = PeerPopProvider()
@@ -31,7 +31,7 @@ class GatewayService : Service() {
             return ProviderAttrs(
                 name = "PeerPop",
                 apiVersion = PROVIDER_API_VERSION,
-                feedType = FEEDTYPE,
+                feedType = FeedType.PeerTube.name,
                 hasVideo = true,
                 hasMultiQualities = true,
                 hasSeparateAVs = false,
@@ -52,20 +52,7 @@ class GatewayService : Service() {
     }
 
     override fun onCreate() {
-        init()
-    }
-
-    private fun init() {
-        val downloader = DownloaderImpl.init()
-        downloader.mCookies[RECAPTCHA_COOKIES_KEY] = ""
-        downloader.mCookies.remove(YOUTUBE_RESTRICTED_MODE_COOKIE_KEY)
-        InfoCache.instance.clearCache()
-        NewPipe.init(downloader, getPreferredLocalization(), getPreferredContentCountry())
-        for (s in ServiceList.all()) {
-            if (s.serviceId == ServiceList.PeerTube.serviceId) {
-                //                not doing anything now
-            }
-        }
+        gatewayInit()
     }
 
     override fun onBind(intent: Intent): IBinder? {
