@@ -18,8 +18,8 @@ android {
         applicationId = "ac.ella.peerpop"
         minSdk = 26
         targetSdk = 37
-        versionCode = 16
-        versionName = "1.2.0"
+        versionCode = 17
+        versionName = "1.3.0"
     }
 
     buildFeatures {
@@ -95,8 +95,8 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
 
-    implementation("com.github.XilinJia:PodciniLib:1.1.10")
-    implementation("com.github.XilinJia:NPEConnector:1.2.0")
+    implementation("com.github.XilinJia:PodciniLib:1.2.0")
+    implementation("com.github.XilinJia:NPEConnector:1.3.0")
 
    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
 //    implementation("com.github.teamnewpipe:NewPipeExtractor:v0.27.1")
